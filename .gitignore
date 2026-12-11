@@ -2,3 +2,5 @@
 build/
 .DS_Store
 *.pdf
+dist/
+FROM_SCRATCH.md
