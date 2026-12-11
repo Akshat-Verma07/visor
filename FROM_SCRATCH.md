@@ -1,4 +1,4 @@
-# Building NotchUse from scratch without AI: what you'd need to know
+# Building Visor from scratch without AI: what you'd need to know
 
 This is everything someone would have to learn, look up or figure out by trial and error to build this app alone, using only docs, books, forums and experimentation. It's roughly in the order you'd hit each topic.
 
@@ -68,7 +68,7 @@ This is everything someone would have to learn, look up or figure out by trial a
   - `NSAppleEventsUsageDescription` for controlling other apps
 - Protected folders (Desktop, Documents, Downloads): reading them programmatically triggers a prompt or fails, but a **user drag-and-drop is allowed**
 - Permissions are tied to the **code signature**. Ad-hoc signing changes it each build, so prompts come back. Developer ID signing fixes that.
-- Resetting permissions while testing: `tccutil reset Calendar com.notchuse.app`
+- Resetting permissions while testing: `tccutil reset Calendar io.github.akshat-verma07.visor`
 - System Settings → Privacy & Security, and how users would grant a permission they first denied
 
 ## 7. The integrations

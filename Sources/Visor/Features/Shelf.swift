@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 /// Temporary file shelf. Dropped files are copied into
-/// ~/Library/Application Support/NotchUse/Shelf so they survive the original moving,
+/// ~/Library/Application Support/Visor/Shelf so they survive the original moving,
 /// and stay until removed or cleared.
 ///
 /// A drop can arrive in three forms, and all are accepted:
@@ -15,7 +15,7 @@ final class ShelfModel: ObservableObject {
 
     let directory: URL = {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let dir = base.appendingPathComponent("NotchUse/Shelf", isDirectory: true)
+        let dir = base.appendingPathComponent("Visor/Shelf", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }()
@@ -73,8 +73,8 @@ final class ShelfModel: ObservableObject {
                 let folder = makeItemFolder()
                 receiver.receivePromisedFiles(atDestination: folder, options: [:],
                                               operationQueue: promiseQueue) { [weak self] url, error in
-                    if let error { NSLog("NotchUse: promised file failed: \(error)") }
-                    else { NSLog("NotchUse: received promised file \(url.lastPathComponent)") }
+                    if let error { NSLog("Visor: promised file failed: \(error)") }
+                    else { NSLog("Visor: received promised file \(url.lastPathComponent)") }
                     DispatchQueue.main.async { self?.reload() }
                 }
             }
@@ -99,7 +99,7 @@ final class ShelfModel: ObservableObject {
                 do {
                     try FileManager.default.copyItem(at: url, to: folder.appendingPathComponent(url.lastPathComponent))
                 } catch {
-                    NSLog("NotchUse: could not shelve \(url.path): \(error)")
+                    NSLog("Visor: could not shelve \(url.path): \(error)")
                     try? FileManager.default.removeItem(at: folder)
                 }
             }
@@ -118,7 +118,7 @@ final class ShelfModel: ObservableObject {
             reload()
             return true
         } catch {
-            NSLog("NotchUse: could not save dropped image: \(error)")
+            NSLog("Visor: could not save dropped image: \(error)")
             return false
         }
     }

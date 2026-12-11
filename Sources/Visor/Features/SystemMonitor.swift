@@ -132,7 +132,7 @@ final class TemperatureSensors {
               let copyEvent = load("IOHIDServiceClientCopyEvent", as: CopyEventFn.self),
               let getFloat = load("IOHIDEventGetFloatValue", as: GetFloatFn.self),
               let client = create(kCFAllocatorDefault) else {
-            NSLog("NotchUse: temperature sensors unavailable (IOHID functions missing)")
+            NSLog("Visor: temperature sensors unavailable (IOHID functions missing)")
             return
         }
         self.copyEvent = copyEvent
@@ -154,7 +154,7 @@ final class TemperatureSensors {
         let preferred = named.filter { $0.0.localizedCaseInsensitiveContains("tdie") }
         let clusters = named.filter { $0.0.contains("ACC MTR") || $0.0.localizedCaseInsensitiveContains("CPU") }
         cpuServices = (preferred.isEmpty ? clusters : preferred).map(\.1)
-        NSLog("NotchUse: \(names.count) temperature sensors, using \(cpuServices.count) for CPU")
+        NSLog("Visor: \(names.count) temperature sensors, using \(cpuServices.count) for CPU")
     }
 
     /// Average of the CPU sensors, in °C.

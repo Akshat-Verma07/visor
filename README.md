@@ -1,6 +1,6 @@
-# NotchUse
+# Visor
 
-A macOS app that turns the MacBook notch into a small hub. Move the pointer onto the notch and it opens:
+A visor for the top of your Mac's screen. It turns the MacBook notch into a small hub: move the pointer onto the notch and it opens.
 
 - **Home**: now playing (Apple Music / Spotify) with play/pause/next/previous, a system monitor (CPU load, RAM used, CPU temperature, battery), and a compact agenda of your next events
   - Click the player icon to bring Spotify / Music to the front
@@ -24,7 +24,7 @@ On Macs or displays without a notch, it draws a small black "notch" at the top c
 ./scripts/install.sh
 ```
 
-This builds the app, copies it to `~/Applications/NotchUse.app`, and registers a LaunchAgent (`~/Library/LaunchAgents/com.notchuse.app.plist`). The agent starts the app at login and restarts it if it crashes.
+This builds the app, copies it to `~/Applications/Visor.app`, and registers a LaunchAgent (`~/Library/LaunchAgents/io.github.akshat-verma07.visor.plist`). The agent starts the app at login and restarts it if it crashes.
 
 On first run macOS asks for:
 
@@ -33,7 +33,7 @@ On first run macOS asks for:
 | Calendars | Upcoming events |
 | Automation → Music / Spotify | Reading the current track and controlling playback |
 
-The system monitor needs no permission. NotchUse makes no network requests.
+The system monitor needs no permission. Visor makes no network requests.
 
 CPU temperature comes from the Apple Silicon thermal sensors through IOKit functions that aren't in Apple's public SDK. If a future macOS blocks them, the card falls back to macOS's thermal state (Normal / Warm / Hot / Critical).
 
@@ -54,15 +54,15 @@ Change the focus length with the − / + buttons on the Focus tab. It is remembe
 
 | What | Where |
 |---|---|
-| Shelf files | `~/Library/Application Support/NotchUse/Shelf/` |
-| Log | `~/Library/Logs/NotchUse.log` |
-| App | `~/Applications/NotchUse.app` |
+| Shelf files | `~/Library/Application Support/Visor/Shelf/` |
+| Log | `~/Library/Logs/Visor.log` |
+| App | `~/Applications/Visor.app` |
 
 ## Development
 
 ```bash
 swift build                  # debug build
-./scripts/build-app.sh       # makes build/NotchUse.app
+./scripts/build-app.sh       # makes build/Visor.app
 ./scripts/install.sh         # build + install + restart
 ```
 
@@ -72,7 +72,7 @@ Debug commands, sent to the running app:
 ./scripts/debug.sh home            # open a tab for 10s (home | shelf | focus)
 ./scripts/debug.sh collapse
 ./scripts/debug.sh pomodoro-test   # 3-second focus timer
-./scripts/debug.sh snapshot        # render panel to ~/Library/Application Support/NotchUse/snapshot.png
+./scripts/debug.sh snapshot        # render panel to ~/Library/Application Support/Visor/snapshot.png
 ./scripts/debug.sh "shelf-add:/path/to/file"
 ./scripts/debug.sh calendar-sample # fill the calendar card with fake events (until restart)
 ./scripts/debug.sh open-player     # same as clicking the player icon
@@ -82,7 +82,7 @@ Debug commands, sent to the running app:
 
 | File | What it does |
 |---|---|
-| `Sources/NotchUse/main.swift` | Entry point (accessory app, no Dock icon) |
+| `Sources/Visor/main.swift` | Entry point (accessory app, no Dock icon) |
 | `AppDelegate.swift` | Creates the panel and models; screen changes; debug hook |
 | `NotchState.swift` | Open/closed state, tab, notch geometry from `NSScreen` |
 | `NotchPanel.swift` | Floating borderless panel + `HoverController` (pointer polling) |

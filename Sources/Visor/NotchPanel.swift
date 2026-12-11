@@ -88,7 +88,7 @@ final class HoverController {
         if seconds > 0 { holdOpenUntil = Date().addingTimeInterval(seconds) }
         if dragging { state.tab = .shelf }
         guard !state.isExpanded else { return }
-        NSLog("NotchUse: expand (dragging=\(dragging))")
+        NSLog("Visor: expand (dragging=\(dragging))")
         outsideSince = nil
         panel?.ignoresMouseEvents = false
         withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
@@ -98,7 +98,7 @@ final class HoverController {
     }
 
     func collapse() {
-        NSLog("NotchUse: collapse")
+        NSLog("Visor: collapse")
         outsideSince = nil
         holdOpenUntil = nil
         panel?.ignoresMouseEvents = true

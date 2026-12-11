@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "NotchUse",
+    name: "Visor",
     platforms: [.macOS(.v14)],
     targets: [
         .executableTarget(
-            name: "NotchUse",
-            path: "Sources/NotchUse"
+            name: "Visor",
+            path: "Sources/Visor"
         )
     ]
 )

@@ -35,7 +35,7 @@ final class MusicModel: ObservableObject {
 
     @Published private(set) var track: Track?
     private var timer: Timer?
-    private let queue = DispatchQueue(label: "notchuse.music")
+    private let queue = DispatchQueue(label: "visor.music")
 
     /// Poll every 2s while the notch is open, every 15s otherwise.
     func start(isExpanded: @escaping () -> Bool) {
@@ -78,7 +78,7 @@ final class MusicModel: ObservableObject {
         let config = NSWorkspace.OpenConfiguration()
         config.activates = true
         NSWorkspace.shared.openApplication(at: url, configuration: config) { _, error in
-            if let error { NSLog("NotchUse: could not open \(player.rawValue): \(error)") }
+            if let error { NSLog("Visor: could not open \(player.rawValue): \(error)") }
         }
         // An already-running app with no open window needs a reopen to show its main window.
         if player.isRunning {

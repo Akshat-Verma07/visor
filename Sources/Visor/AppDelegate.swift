@@ -52,7 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Debug hook for testing without the mouse, e.g. `./scripts/debug.sh shelf`
         DistributedNotificationCenter.default().addObserver(
             self, selector: #selector(debugCommand(_:)),
-            name: Notification.Name("com.notchuse.debug"), object: nil)
+            name: Notification.Name("io.github.akshat-verma07.visor.debug"), object: nil)
     }
 
     /// Commands: home | shelf | focus (open that tab for 10s), collapse, pomodoro-test (3s timer).
@@ -133,7 +133,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.panel = panel
     }
 
-    /// Renders the panel to ~/Library/Application Support/NotchUse/snapshot.png (debug only).
+    /// Renders the panel to ~/Library/Application Support/Visor/snapshot.png (debug only).
     private func snapshot() {
         guard let view = panel?.contentView,
               let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }

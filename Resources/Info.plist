@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>NotchUse</string>
+	<string>Visor</string>
 	<key>CFBundleExecutable</key>
-	<string>NotchUse</string>
+	<string>Visor</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.notchuse.app</string>
+	<string>io.github.akshat-verma07.visor</string>
 	<key>CFBundleName</key>
-	<string>NotchUse</string>
+	<string>Visor</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -21,9 +21,9 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>NotchUse controls Music and Spotify playback from the notch.</string>
+	<string>Visor controls Music and Spotify playback from the notch.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>NotchUse shows your upcoming events when you open the notch.</string>
+	<string>Visor shows your upcoming events when you open the notch.</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 </dict>

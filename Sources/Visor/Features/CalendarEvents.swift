@@ -24,7 +24,7 @@ final class CalendarModel: ObservableObject {
     func start() {
         status = "Waiting for access…"
         store.requestFullAccessToEvents { [weak self] granted, error in
-            NSLog("NotchUse: calendar access granted=\(granted) error=\(String(describing: error))")
+            NSLog("Visor: calendar access granted=\(granted) error=\(String(describing: error))")
             DispatchQueue.main.async {
                 guard let self else { return }
                 self.granted = granted

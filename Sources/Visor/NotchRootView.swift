@@ -104,7 +104,7 @@ struct ExpandedView: View {
                         .frame(width: 22, height: 22)
                 }
                 .buttonStyle(.plain)
-                .help("Quit NotchUse")
+                .help("Quit Visor")
             }
             .frame(height: state.notchSize.height)
 
