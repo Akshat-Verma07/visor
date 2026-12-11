@@ -1,0 +1,13 @@
+#!/bin/bash
+# Removes the login agent and the installed app. Shelf files are kept unless you pass --purge.
+set -uo pipefail
+LABEL="com.notchuse.app"
+launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null
+pkill -x NotchUse 2>/dev/null
+rm -f "$HOME/Library/LaunchAgents/$LABEL.plist"
+rm -rf "$HOME/Applications/NotchUse.app"
+if [[ "${1:-}" == "--purge" ]]; then
+  rm -rf "$HOME/Library/Application Support/NotchUse"
+  defaults delete "$LABEL" 2>/dev/null
+fi
+echo "NotchUse removed."
