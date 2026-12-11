@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in Visor isn't working
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. Notch sizes and system APIs differ between Macs, so the details below really help.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+      placeholder: I dragged a screenshot thumbnail onto the notch, but it didn't appear on the shelf.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Take a screenshot with ⌘⇧4
+        2. Drag the thumbnail onto the notch
+        3. Open the Shelf tab
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: Apple menu → About This Mac
+      placeholder: macOS 15.2
+    validations:
+      required: true
+  - type: input
+    id: mac-model
+    attributes:
+      label: Mac model
+      placeholder: MacBook Air 13-inch, M2
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install Visor?
+      options:
+        - Downloaded from Releases
+        - Built from source with install.sh
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional)
+      description: Recent lines from `~/Library/Logs/Visor.log`, if you installed from source.
+      render: text
